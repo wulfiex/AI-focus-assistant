@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Focus Mode Assistant</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="logo">🧠</span>
+        <div>
+          <div class="app-name">Focus Assistant</div>
+          <div class="app-sub">Productivity Monitor</div>
+        </div>
+      </div>
+      <div class="toggle-wrap">
+        <span class="toggle-label" id="toggle-label">ON</span>
+        <label class="toggle">
+          <input type="checkbox" id="main-toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Focus Score Card -->
+    <div class="score-card">
+      <div class="score-ring-wrap">
+        <svg class="score-ring" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" class="ring-bg" />
+          <circle cx="50" cy="50" r="42" class="ring-fill" id="score-ring-fill" />
+        </svg>
+        <div class="score-center">
+          <div class="score-value" id="score-value">--</div>
+          <div class="score-label">Focus Score</div>
+        </div>
+      </div>
+      <div class="score-stats">
+        <div class="stat-item">
+          <div class="stat-val productive" id="stat-productive">0m</div>
+          <div class="stat-lbl">Productive</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-val distracting" id="stat-distracting">0m</div>
+          <div class="stat-lbl">Distracting</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-val neutral" id="stat-ratio">0%</div>
+          <div class="stat-lbl">Focus Ratio</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="today">Today</button>
+      <button class="tab" data-tab="week">This Week</button>
+      <button class="tab" data-tab="sites">Sites</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+
+    <!-- Today Tab -->
+    <div class="tab-content active" id="tab-today">
+      <div class="section-title">Today's Activity</div>
+      <div id="today-sites-list" class="sites-list">
+        <div class="empty-state">No browsing data yet today.</div>
+      </div>
+    </div>
+
+    <!-- Week Tab -->
+    <div class="tab-content" id="tab-week">
+      <div class="section-title">7-Day Focus Trend</div>
+      <canvas id="weekChart" height="160"></canvas>
+      <div class="week-summary" id="week-summary"></div>
+    </div>
+
+    <!-- Sites Tab -->
+    <div class="tab-content" id="tab-sites">
+      <div class="section-title">All Tracked Sites Today</div>
+      <div id="all-sites-list" class="sites-list"></div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div class="tab-content" id="tab-settings">
+      <div class="section-title">Intervention Thresholds</div>
+      <div class="settings-group">
+        <div class="setting-row">
+          <span class="setting-icon">🔔</span>
+          <div class="setting-info">
+            <div class="setting-name">Reminder</div>
+            <div class="setting-desc">Show notification</div>
+          </div>
+          <div class="setting-control">
+            <input type="number" id="thresh-reminder" min="1" max="60" value="5" class="thresh-input" />
+            <span class="thresh-unit">min</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-icon">🧘</span>
+          <div class="setting-info">
+            <div class="setting-name">Pause Prompt</div>
+            <div class="setting-desc">Show pause overlay</div>
+          </div>
+          <div class="setting-control">
+            <input type="number" id="thresh-pause" min="1" max="120" value="15" class="thresh-input" />
+            <span class="thresh-unit">min</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-icon">🚫</span>
+          <div class="setting-info">
+            <div class="setting-name">Hard Block</div>
+            <div class="setting-desc">Full page block</div>
+          </div>
+          <div class="setting-control">
+            <input type="number" id="thresh-hard" min="1" max="180" value="30" class="thresh-input" />
+            <span class="thresh-unit">min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:16px">Custom Distracting Sites</div>
+      <div class="custom-sites-wrap">
+        <div id="custom-sites-list" class="custom-list"></div>
+        <div class="add-site-row">
+          <input type="text" id="new-site-input" placeholder="e.g. news.ycombinator.com" class="site-input" />
+          <button id="add-site-btn" class="add-btn">Add</button>
+        </div>
+      </div>
+
+      <button id="save-settings-btn" class="save-btn">💾 Save Settings</button>
+      <button id="reset-data-btn" class="reset-btn">🗑 Clear All Data</button>
+    </div>
+
+  </div>
+
+  <script src="chart.min.js"></script>
+  <script src="analytics.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
